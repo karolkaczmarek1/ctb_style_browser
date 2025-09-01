@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller
+build/
+dist/
+
+# Test artifacts
+tests/original_raw.txt
+tests/parser_output.json
+tests/reconstructed_data.ctb
+tests/reconstructed_raw.txt
+tests/reconstructed_text.txt

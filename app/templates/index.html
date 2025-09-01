@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przeglądarka Stylów CTB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Biblioteka Stylów Wydruku (.ctb)</h1>
+            <p>Wybierz styl, aby zobaczyć jego wersje i porównać zmiany.</p>
+            <div class="view-toggle">
+                <label for="details-toggle">Pokaż szczegóły:</label>
+                <label class="switch">
+                    <input type="checkbox" id="details-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <aside id="styles-list-container" class="sidebar">
+                <h2 id="styles-list-header">Wczytane Style</h2>
+                <input type="search" id="search-box" placeholder="🔎 Szukaj stylu...">
+                <div id="styles-list">
+                    </div>
+            </aside>
+
+            <section id="viewer-container" class="viewer">
+                <div id="welcome-message">
+                    <p>Wybierz styl z listy po lewej stronie, aby rozpocząć.</p>
+                </div>
+                <div id="comparison-container"></div>
+                <div id="diff-summary" style="display: none;"></div>
+            </section>
+...
+        </main>
+    </div>
+
+    <script src="/static/aci_colors.js"></script>
+    <script src="/static/app.js"></script>
+
+    <!-- Modal do wyświetlania surowej treści -->
+    <div id="raw-content-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Surowa zawartość pliku CTB</h2>
+            <pre id="raw-content-pre"></pre>
+            <div class="modal-actions">
+                <button id="convert-to-json-btn">Konwertuj na JSON</button>
+                <button id="modal-show-raw-btn" style="display:none;">Pokaż Raw</button>
+                <button id="copy-content-btn">Kopiuj do schowka</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "_1.ctb",
+    "versionsCount": 2,
+    "versions": [
+      {
+        "verify": "35abbfead6ee17bac212dc4ff9a9a75783999e3d75adad7d7069062a0c12c7eb",
+        "libraryPath": "_1/35abbfead6ee17bac212dc4ff9a9a75783999e3d75adad7d7069062a0c12c7eb/_1.ctb",
+        "sources": [
+          {
+            "resource": "Bar",
+            "path": [
+              "N:\\_plot_sstyle\\_1.ctb"
+            ]
+          }
+        ]
+      },
+      {
+        "verify": "a6be62de32dacb4976070d0c0527ba4c011abec87109c8c9f035a8a3e5e039b0",
+        "libraryPath": "_1/a6be62de32dacb4976070d0c0527ba4c011abec87109c8c9f035a8a3e5e039b0/_1.ctb",
+        "sources": [
+          {
+            "resource": "Bar",
+            "path": [
+              "N:\\Ustawienia\\PLOT_STYLE\\_1.ctb"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "_2.ctb",
+    "versionsCount": 2,
+    "versions": [
+      {
+        "verify": "620ea3ca44a572da38ae2f729a71c675cc285687026e538d080805720e6400f9",
+        "libraryPath": "_2/620ea3ca44a572da38ae2f729a71c675cc285687026e538d080805720e6400f9/_2.ctb",
+        "sources": [
+          {
+            "resource": "Bar",
+            "path": [
+              "N:\\Archiwum\\_plot_sstyle\\_2.ctb"
+            ]
+          }
+        ]
+      },
+      {
+        "verify": "f986ec8090f8b902cb79fe4c710fd878022dde9e8f39d6686a12a59c33a52323",
+        "libraryPath": "_2/f986ec8090f8b902cb79fe4c710fd878022dde9e8f39d6686a12a59c33a52323/_2.ctb",
+        "sources": [
+          {
+            "resource": "Bar",
+            "path": [
+              "N:\\PLOT_STYLE\\_2.ctb"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "_druk rzuty.ctb",
+    "versionsCount": 1,
+    "versions": [
+      {
+        "verify": "84ef6b2424322eb955a2d05202754a27756d062e423312056ecf02280abc4bd4",
+        "libraryPath": "_druk rzuty/84ef6b2424322eb955a2d05202754a27756d062e423312056ecf02280abc4bd4/_druk rzuty.ctb",
+        "sources": [
+          {
+            "resource": "Foo",
+            "path": [
+              "\\\\?\\C:\\Users\\user\\AppData\\Roaming\\Gstarsoft\\GstarCAD\\R17.0\\pl-PL\\PrintStyles\\_druk rzuty.ctb"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

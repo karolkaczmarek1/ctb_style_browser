@@ -1,0 +1,365 @@
+/* style.css - NOWA WERSJA */
+:root {
+    --bg-color: #f4f7f9;
+    --main-bg: #ffffff;
+    --sidebar-bg: #e9eef2;
+    --text-color: #333;
+    --header-color: #2c3e50;
+    --accent-color: #3498db;
+    --border-color: #dce4e9;
+    --diff-add: #e6ffed;
+    --diff-remove: #ffeef0;
+    --shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+header { text-align: center; margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+header h1 { color: var(--header-color); margin: 0; }
+
+.main-layout { display: flex; gap: 20px; align-items: flex-start; }
+
+.sidebar {
+    flex: 0 0 300px;
+    background: var(--main-bg);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+}
+
+#styles-list {
+    overflow-y: auto;
+    margin-right: -10px;
+    padding-right: 10px;
+}
+
+.viewer { flex: 1; }
+
+/* --- Wyszukiwarka --- */
+#search-box {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#styles-list .style-item { display: flex; justify-content: space-between; align-items: center; background: var(--sidebar-bg); padding: 10px 15px; margin-bottom: 10px; border-radius: 5px; cursor: pointer; transition: background-color 0.2s; border-left: 4px solid var(--border-color); }
+#styles-list .style-item:hover { background-color: #dce4e9; }
+#styles-list .style-item.active { background-color: var(--accent-color); color: white; border-left-color: #2980b9; font-weight: bold; }
+#styles-list .style-item.pinned { background-color: #fffbe6; border-left-color: #f0b400; font-weight: bold; color: var(--text-color); }
+#styles-list .style-item.pinned.active {
+    background-color: var(--accent-color);
+    color: white;
+    border-left-color: #f0b400;
+}
+
+.pin-icon {
+    padding: 0 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+.pin-icon:hover {
+    opacity: 1;
+}
+
+/* --- Widok porównania --- */
+#comparison-container { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; cursor: grab; user-select: none; }
+#comparison-container.active-scroll { cursor: grabbing; }
+
+.style-view { flex: 0 0 320px; background: var(--main-bg); border-radius: 8px; box-shadow: var(--shadow); padding: 15px; border-top: 5px solid var(--border-color); display: flex; flex-direction: column; }
+.style-view-header { margin-bottom: 15px; word-wrap: break-word; }
+.style-view-header h4 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.style-view-header small { font-size: 0.8em; font-family: monospace; color: #666; }
+
+.style-view-header .button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.style-view-header .download-btn, .style-view-header .show-raw-btn {
+    flex: 1;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+.style-view-header .download-btn { background-color: #27ae60; }
+.style-view-header .download-btn:hover { background-color: #229954; }
+.style-view-header .show-raw-btn { background-color: var(--accent-color); }
+.style-view-header .show-raw-btn:hover { background-color: #2980b9; }
+
+.table-container { overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+th, td { padding: 6px 8px; border: 1px solid var(--border-color); text-align: left; vertical-align: middle; }
+th:first-child, td:first-child {
+    min-width: 50px;
+    white-space: nowrap;
+}
+thead { background-color: var(--sidebar-bg); position: sticky; top: 0; }
+
+/* --- Elementy wizualne --- */
+.color-swatch { position: relative; display: inline-block; width: 20px; height: 20px; border: 1px solid var(--border-color); border-radius: 3px; vertical-align: middle; }
+.color-swatch-small { position: relative; display: inline-block; width: 12px; height: 12px; border: 1px solid var(--border-color); border-radius: 2px; vertical-align: middle; }
+.lineweight-preview { width: 55px; height: 10px; display: flex; align-items: center; }
+.lineweight-preview div { width: 100%; background-color: #333; height: 1px; }
+
+/* --- Lokalizacje plików --- */
+.source-locations { margin-top: auto; font-size: 0.8em; border-top: 1px solid var(--border-color); padding-top: 10px; }
+.source-locations h5 { margin: 0 0 5px 0; }
+.source-locations ul { margin: 0; padding-left: 18px; max-height: 150px; overflow-y: auto; }
+.source-locations li { word-break: break-all; }
+
+/* --- Podsumowanie różnic --- */
+#diff-summary { background-color: #fffbe6; border: 1px solid #ffe58f; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+#diff-summary h3 { margin-top: 0; }
+#diff-summary ul { padding-left: 20px; margin: 0; }
+#diff-summary li { margin-bottom: 5px; }
+
+.diff-highlight { background-color: #fffbe6 !important; box-shadow: inset 2px 0 0 #f0b400; }
+.error { padding: 20px; background-color: #ffeef0; border: 1px solid #ffcdd2; border-radius: 8px; }
+#welcome-message { text-align: center; padding: 50px; background: var(--main-bg); border-radius: 8px; box-shadow: var(--shadow); }
+
+/* Style dla modala */
+.modal {
+    display: none; /* Ukryty domyślnie */
+    position: fixed; /* Zostaje w miejscu */
+    z-index: 1000; /* Na wierzchu */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Umożliwia przewijanie, jeśli treść jest za duża */
+    background-color: rgba(0,0,0,0.6); /* Półprzezroczyste tło */
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    margin: 10% auto; /* 10% od góry i wyśrodkowany */
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    width: 80%; /* 80% szerokości okna */
+    max-width: 900px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--header-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#raw-content-pre {
+    background-color: var(--sidebar-bg);
+    color: var(--text-color);
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    white-space: pre-wrap;       /* Umożliwia zawijanie tekstu */
+    word-wrap: break-word;      /* Umożliwia łamanie długich słów */
+    max-height: 50vh;           /* Maksymalna wysokość, potem scroll */
+    overflow-y: auto;           /* Włącza pionowe przewijanie */
+    font-family: 'Courier New', Courier, monospace;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* --- Akcje w modalu --- */
+.modal-actions {
+    text-align: right;
+    margin-top: 20px;
+}
+
+#copy-content-btn, #convert-to-json-btn, #modal-show-raw-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+    margin-left: 10px;
+}
+
+#copy-content-btn:hover, #convert-to-json-btn:hover, #modal-show-raw-btn:hover {
+    background-color: #2980b9;
+}
+
+#convert-to-json-btn {
+    background-color: #27ae60;
+}
+#convert-to-json-btn:hover {
+    background-color: #229954;
+}
+
+/* --- Przełącznik widoku --- */
+.view-toggle {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--accent-color);
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+.slider.round {
+    border-radius: 24px;
+}
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Dodane dla color_policy */
+.color-swatch.use-object-color, .color-swatch-small.use-object-color {
+    position: relative;
+    overflow: hidden;
+}
+
+.color-swatch.use-object-color::after, .color-swatch-small.use-object-color::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    width: 120%;
+    height: 2px;
+    background: red;
+    transform: translateY(-50%) rotate(-45deg);
+    transform-origin: center;
+}
+
+/* --- Collapsible Summary --- */
+.diff-summary-header {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 0;
+    margin-bottom: 10px;
+}
+
+.diff-summary-header h4 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1.05em;
+}
+
+.summary-toggle-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 15px;
+}
+.summary-toggle-btn:hover {
+    background-color: var(--sidebar-bg);
+}
+
+#diff-summary .diff-summary-content.collapsed {
+    display: none;
+}
+
+/* --- Version Pinning --- */
+.pin-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 0;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+.style-view:hover .pin-btn, .pin-btn:hover {
+    opacity: 1;
+}
+
+.style-view.pinned-version {
+    border-top: 5px solid var(--accent-color);
+    background-color: #f8f9fa;
+}
